@@ -16,6 +16,23 @@ const publications = defineCollection({
     }),
 });
 
+// Conference abstracts / posters — not journal articles or indexed publications.
+// Listing-only (rendered on /research-outputs, no detail pages), so the
+// markdown body is not displayed. Entries are shown in ascending `order`.
+const researchOutputs = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/research-outputs" }),
+    schema: z.object({
+        title: z.string(),
+        authors: z.array(z.string()).min(1),
+        event: z.string(),
+        order: z.number().int(),
+        links: z.array(z.object({
+            label: z.string(),
+            url: z.string().url(),
+        })).min(1),
+    }),
+});
+
 const talks = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/talks" }),
     schema: z.object({
@@ -97,6 +114,7 @@ const cv = defineCollection({
 
 export const collections = {
     'publications': publications,
+    'researchOutputs': researchOutputs,
     'talks': talks,
     'posts': posts,
     'bio': bio,

@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BaseItemCard from "../../components/ui/BaseItemCard.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.researchOutputs.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const { title, subtitle } = PAGES.researchOutputs;
+
+const outputs = (await getCollection("researchOutputs")).sort(
+    (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title={title}>
+    <header class="page-header">
+        <h1 class="page-title">{title}</h1>
+        {subtitle && <p class="page-subtitle">{subtitle}</p>}
+    </header>
+
+    <section class="item-list">
+        {outputs.map((output) => (
+            <BaseItemCard
+                title={output.data.title}
+                authors={output.data.authors.join(", ")}
+                extraInput={output.data.event}
+                links={output.data.links.map((link) => ({
+                    label: link.label,
+                    href: link.url,
+                }))}
+            />
+        ))}
+    </section>
+</BaseLayout>

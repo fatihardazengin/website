@@ -1,24 +1,32 @@
 ---
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
+import type { DisplayLink } from "../../types";
 
 interface Props {
     title: string;
-    href: string;
+    // Omit for entries without a detail page; the title then renders as plain text.
+    href?: string;
     description?: string;
     date?: string;
     authors?: string;
     extraInput?: string;
     tags?: string[];
     externalUrl?: string;
+    // Labelled external links (e.g. "Abstract (PDF)"), shown below the card content.
+    links?: DisplayLink[];
 }
 
-const { title, href, description, date, authors, extraInput, tags, externalUrl } = Astro.props;
+const { title, href, description, date, authors, extraInput, tags, externalUrl, links } = Astro.props;
 ---
 
 <article class="card">
     <div class="card-content">
-        <a href={href} class="card-title">{title}</a>
+        {href ? (
+            <a href={href} class="card-title">{title}</a>
+        ) : (
+            <h2 class="title-lg mb-2">{title}</h2>
+        )}
 
         <div class="card-meta">
             {date && (
@@ -60,6 +68,18 @@ const { title, href, description, date, authors, extraInput, tags, externalUrl }
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer" class="card-link">
                     View
                 </a>
+            </div>
+        )
+    }
+
+    {
+        links && links.length > 0 && (
+            <div class="flex flex-wrap gap-2">
+                {links.map((link) => (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="card-link">
+                        {link.label}
+                    </a>
+                ))}
             </div>
         )
     }

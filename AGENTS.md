@@ -4,6 +4,8 @@
 - Personal academic/professional portfolio for **Fatih Arda Zengin** (graduate researcher — battery Remaining Useful Life prediction & explainable AI, Sabancı University). Built from the `academic-portfolio-astro` template, now de-templated: `src/content/` holds real content, not demo data. If you see "Claude Shannon" anywhere, it's leftover template placeholder content that hasn't been migrated yet — flag it, don't assume it's intentional.
 - **Deployment:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `assets.directory: ./dist`) — no Cloudflare/SSR adapter needed or wanted, this is a plain `output: "static"` Astro build. Custom domain `fatihardazengin.com` is set as `site` in `astro.config.mjs` (no `base` path — deploys at domain root). The GitHub Pages Actions workflow was deliberately removed; do not re-add `.github/workflows/*pages*` — it conflicts with the Cloudflare deploy and with GitHub's own automatic Pages build check.
 - **`blog` and `talks` sections are intentionally disabled** (`PAGES.blog.isActive = false`, `PAGES.talks.isActive = false` in `src/config/pages.ts`). Their content (`src/content/posts/*`, `src/content/talks/*`) is still unmigrated template demo content — don't re-enable until it's replaced with real posts/talks; ask the user first if a task seems to require it.
+- **Research Outputs** (`/research-outputs`, `PAGES.researchOutputs`, collection `researchOutputs` in `src/content/research-outputs/`) lists conference abstracts/posters. Listing-only: no detail pages, no tags, not in `tags.ts` or RSS; ordered by the `order` frontmatter field; each entry's `links[]` render as labelled card links via `BaseItemCard`'s `links` prop. Don't present these as journal articles or indexed publications, and don't add DOIs/publication details the user hasn't verified.
+- **`publications` is intentionally disabled** (`PAGES.publications.isActive = false`): its only entry (`src/content/publications/ev-charge-show-2025.md`) is the EV Charge Show 2025 abstract, now listed under Research Outputs instead. Keep the section for future peer-reviewed papers; ask the user before re-enabling.
 - `src/content/teaching/*` now holds real content (IE 303 - Decision Economics TA-ship at Sabancı University, Spring 2024–present).
 
 ## Commands
@@ -16,7 +18,7 @@
 
 ## Architecture
 - **Barrel files:** `src/config/index.ts`, `src/types/index.ts`
-- **Content:** `src/content/` - Add `.md` files to subdirectories (posts/, publications/, projects/, talks/, teaching/)
+- **Content:** `src/content/` - Add `.md` files to subdirectories (posts/, publications/, research-outputs/, projects/, talks/, teaching/)
 - **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, SETTINGS, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
 - **Types:** `src/types/` - content.ts (Bio, CVItem, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
 - **Styles:** `src/styles/global.css` - Theme colors, base styles
